@@ -96,9 +96,27 @@ void TreeNode<DataT>::setParent(const ptr_type& pParent) {
     if (pSelfParent == pParent) {
         return;
     }
+    if (pParent && pSelfParent) {
+        pSelfParent->removeNode(this->shared_from_this());
+    }
     m_parent = pParent;
     if (pParent) {
         pParent->addNode(this->shared_from_this());
+    }
+}
+
+template <typename DataT>
+void TreeNode<DataT>::setParent(const ptr_type& pParent, std::size_t index) {
+    auto pSelfParent = m_parent.lock();
+    if (pSelfParent) {
+        pSelfParent->removeNode(this->shared_from_this());
+    }
+    m_parent = pParent;
+    if (pParent) {
+        if (index > pParent->getNodeCount()) {
+            index = pParent->getNodeCount();
+        }
+        pParent->insertNode(index, this->shared_from_this());
     }
 }
 
@@ -127,6 +145,22 @@ template <typename DataT>
 void TreeNode<DataT>::addNode(const ptr_type& pNode) {
     std::visit([this, pNode](auto& cont){
         cont.push_back(pNode);
+    }, m_children);
+}
+
+template <typename DataT>
+bool TreeNode<DataT>::insertNode(std::size_t index, const ptr_type& pNode) {
+    if (!pNode) {
+        return false;
+    }
+    return std::visit([index, pNode](auto& cont){
+        if (index > cont.size()) {
+            return false;
+        }
+        auto targetPos = cont.begin();
+        std::advance(targetPos, index);
+        cont.insert(targetPos, pNode);
+        return true;
     }, m_children);
 }
 

@@ -46,12 +46,16 @@ public:
 
     // Working with parent node
     void setParent(const ptr_type& pParent);
+    void setParent(const ptr_type& pParent, std::size_t index);
     ptr_type getParent() const;
 
     // Add a node to the end
     bool addNode(std::size_t beforeIndex);
     void addNode(const ptr_type& pNode);
     void addNode(const DataT& nodeData);
+
+    // Insert an existing node before index
+    bool insertNode(std::size_t index, const ptr_type& pNode);
 
     // Remove node and return it
     ptr_type takeNode(std::size_t index);
