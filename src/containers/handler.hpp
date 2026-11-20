@@ -27,7 +27,7 @@ public:
     Handler(const Handler& _ohdl) = default;
     explicit Handler(value_t* pTarget) { setPointer(pTarget); }
     explicit Handler(value_t& pTarget) { setPointer(&pTarget); }
-    ~Handler() = default;
+    virtual ~Handler() = default;
 
     // Analog of std::static_pointer_cast
     template <typename DerivedT>

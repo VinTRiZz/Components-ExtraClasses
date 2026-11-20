@@ -22,6 +22,8 @@ public:
 
     ErrorObject(int errCode, const std::string& detailText = {});
 
+    virtual ~ErrorObject() = default;
+
     // exception interface
     const char *what() const noexcept override;
 
@@ -61,6 +63,8 @@ template <typename ErrorClassT>
 class ErrorUserBase
 {
 public:
+    virtual ~ErrorUserBase() = default;
+
     bool isValid() const {
         return m_error.isOk();
     }

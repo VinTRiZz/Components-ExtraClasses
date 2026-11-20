@@ -12,6 +12,8 @@ namespace ExtraClasses
 class SignalDecorator
 {
 public:
+    virtual ~SignalDecorator() = default;
+
     void waitSignal();
     void emitSignal();
     void emitForAll();
